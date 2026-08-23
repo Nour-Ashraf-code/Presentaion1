@@ -1,0 +1,26 @@
+﻿@using BLL.viewModel
+@model Coursevm
+<form asp-controller="Course" asp-action="Save" method="post">
+    <div class="mb-3">
+        <label for="exampleInputEmail1" class="form-label">Name</label>
+        <input type="text" class="form-control" asp-for="Name" id="exampleInputEmail1" aria-describedby="emailHelp">
+        <div id="emailHelp" class="form-text">We'll never share your email with anyone else.</div>
+    </div>
+    <div class="mb-3">
+        <label for="exampleInputPassword1" class="form-label">Degree</label>
+        <input type="text" class="form-control" asp-for="Degree" id="exampleInputPassword1">
+    </div>
+    <div class="mb-3">
+        <label for="exampleInputPassword1" class="form-label">Mindegree</label>
+        <input type="text" class="form-control" asp-for="Mindegree" id="exampleInputPassword1">
+    </div>
+    <div class="mb-3">
+        <label asp-for="DepartmentId" class="form-label">Department</label>
+        <select asp-for="DepartmentId" class="form-select" asp-items="ViewBag.Departments">
+            <option value="">-- Select Department --</option>
+        </select>
+    </div>
+    
+
+    <button type="submit" class="btn btn-primary">Submit</button>
+</form>

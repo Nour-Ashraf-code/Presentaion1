@@ -1,0 +1,47 @@
+﻿@model IEnumerable<Course>
+@{
+    ViewData["Title"] = "Course List";
+
+}
+<div class="container mt-4">
+    <h2 class="mb-4 text-primary">Course List</h2>
+
+    <table class="table table-dark">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Degree</th>
+                <th>MinDegree</th>
+                <th>DepartmentId</th>
+                <th>Instructors</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (!Model.Any())
+            {
+                <tr>
+                    <td colspan="5" class="text-center text-muted">No Course found.</td>
+                </tr>
+            }
+            else
+            {
+                @foreach (var c in Model)
+                {
+                    <tr>
+                        <td>@c.Id</td>
+                        <td>@c.Name</td>
+                        <td>@c.Degree</td>
+                        <td>@c.Mindegree</td>  
+                        <td>@c.DepartmentId</td>
+                        <td>@c.Instructors</td>
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+    <a asp-controller="Department" asp-action="Index" class="btn btn-success">Back to Departments</a>
+
+    <a asp-controller="Course" asp-action="Create" class="btn btn-success">Add a Course</a>
+
+</div>
