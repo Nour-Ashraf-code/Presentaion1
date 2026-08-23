@@ -1,0 +1,74 @@
+﻿@model IEnumerable<Department>
+
+@{
+    ViewData["Title"] = "Departments";
+    var x =(Department?)ViewData["dd"];
+    var y = (string)TempData["msg"];
+}
+
+<div class="container mt-4">
+    <h1>View Data @x.Name</h1>
+    <h1>View Bag @ViewBag.dep.Name</h1>
+    <h1>TEMP DATA @y</h1>
+    <h2 class="mb-4 text-primary">Department List</h2>
+
+    <table class="table table-dark table-hover">
+        <thead>
+            <tr>
+                <th>Department ID</th>
+                <th>Department Name</th>
+                <th class="text-center">Instructors</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model != null && Model.Any())
+            {
+                @foreach (var dept in Model)
+                {
+                    <tr>
+                        <td>@dept.Id</td>
+                        <td>@dept.Name</td>
+                        <td class="text-center">
+                            <a asp-controller="Department"
+                               asp-action="Instructors"
+                               asp-route-id="@dept.Id"
+                               class="btn btn-success btn-sm">
+                                Show Instructors
+                            </a>
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="3" class="text-center text-muted">No departments found.</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    <a class="btn btn-success" asp-controller="Department" asp-action="Create">Add a Department</a>
+    <a asp-controller="Trainee" asp-action="Index" class="btn btn-success">Trainee List</a>
+</div>
+
+
+@*
+<table class="table table-dark">
+    <thead>
+        ...
+    </thead>
+    <tbody>
+        <tr class="table-active">
+            ...
+        </tr>
+        <tr>
+            ...
+        </tr>
+        <tr>
+            <th scope="row">3</th>
+            <td>John</td>
+            <td>Doe</td>
+            <td class="table-active">@social</td>
+        </tr>
+    </tbody>
+</table> *@

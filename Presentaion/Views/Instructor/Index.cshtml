@@ -1,0 +1,108 @@
+﻿@*  @model IEnumerable<Instructor>
+
+@{
+    ViewData["Title"] = "Instructors List";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4 text-primary">Instructors List</h2>
+
+    <table class="table table-bordered table-hover shadow-sm">
+        <thead class="table-dark">
+            <tr>
+                <th>Name</th>
+                <th>Salary</th>
+                <th>Department</th>
+                <th>Course</th>
+                <th class="text-center">Details</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (!Model.Any())
+            {
+                <tr>
+                    <td colspan="5" class="text-center text-muted">No instructors found.</td>
+                </tr>
+            }
+            else
+            {
+                @foreach (var ins in Model)
+                {
+                    <tr>
+                        <td>@ins.Name</td>
+                        <td>@ins.Salary</td>
+                        <td>@(ins.Department?.Name ?? "N/A")</td>
+                        <td>@(ins.Course?.Name ?? "N/A")</td>
+                        <td class="text-center">
+                            <a asp-controller="Instructor"
+                               asp-action="Details"
+                               asp-route-id="@ins.Id"
+                               class="btn btn-info btn-sm text-white">
+                                Details
+                            </a>
+                        </td>
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+
+    <a asp-controller="Department" asp-action="Index" class="btn btn-secondary mt-2">Back to Departments</a>
+</div>  *@
+@model IEnumerable<Instructor>
+@{
+    ViewData["Title"] = "Instructor List";
+   
+}
+<div class="container mt-4">
+    <h2 class="mb-4 text-primary">Instructors List</h2>
+
+<table class="table table-dark">
+    <thead>
+        <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Address</th>
+        <th>Salary</th>
+        <th>Department</th>
+        <th>Course</th>
+        <th>Details</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (!Model.Any())
+        {
+            <tr>
+                <td colspan="5" class="text-center text-muted">No instructors found.</td>
+            </tr>
+        }
+        else
+        {
+            @foreach (var ins in Model)
+            {
+                <tr>
+                    <td>@ins.Id</td>
+                    <td>@ins.Name</td>
+                    <td>@ins.Address</td>
+                    <td>@ins.Salary</td>
+                    <td>@(ins.Department != null ? ins.Department.Name : "N/A")</td>
+                    <td>@(ins.Course != null ? ins.Course.Name : "N/A")</td>
+                    <td class="text-center">
+                        <a asp-controller="Instructor"
+                           asp-action="Details"
+                           asp-route-id="@ins.Id"
+                               class="btn btn-success">
+                            Details
+                        </a>
+                    </td>
+                </tr>
+            }
+        }
+    </tbody>
+</table>
+    <a asp-controller="Department" asp-action="Index" class="btn btn-success">Back to Departments</a>
+    
+    <a asp-controller="Instructor" asp-action="Create" class="btn btn-success">Add an Instructor</a>
+    <a asp-controller="Course" asp-action="Index" class="btn btn-success">Courses List</a>
+
+</div>
